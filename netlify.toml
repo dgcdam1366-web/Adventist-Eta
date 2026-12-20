@@ -2,7 +2,7 @@
   publish = "public"
   functions = "netlify/functions"
   command = """
-python3 -c "import zipfile; z=zipfile.ZipFile('Iglesia-Eta.zip'); z.extractall(members=[n for n in z.namelist() if n.startswith(('public/','privado/','netlify/functions/','pruebas/')) or n in ('package.json','package-lock.json')])" && npm ci --no-audit --no-fund && npm test
+python3 -c "import zipfile; z=zipfile.ZipFile('Iglesia-Eta (1).zip'); z.extractall(members=[n for n in z.namelist() if n.startswith(('public/','privado/','netlify/functions/','pruebas/')) or n in ('package.json','package-lock.json')])" && npm ci --no-audit --no-fund && npm test
 """
 [build.environment]
   NODE_VERSION = "22"
