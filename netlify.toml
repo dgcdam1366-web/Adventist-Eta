@@ -1,9 +1,0 @@
-[build]
-  publish = "public"
-  functions = "netlify/functions"
-  command = "npm test"
-[build.environment]
-  NODE_VERSION = "22"
-[functions]
-  node_bundler = "esbuild"
-  included_files = ["privado/*.html","privado/inicial.json"]
