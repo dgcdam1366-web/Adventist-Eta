@@ -1,11 +1,27 @@
 [build]
-  publish = "public"
-  functions = "netlify/functions"
-  command = """
-python3 -c "import zipfile; z=zipfile.ZipFile('Iglesia-Eta (1).zip'); z.extractall(members=[n for n in z.namelist() if n.startswith(('public/','privado/','netlify/functions/','pruebas/')) or n in ('package.json','package-lock.json')])" && npm ci --no-audit --no-fund && npm test
-"""
+publish = "public"
+functions = "netlify/functions"
+command = '''
+set -e
+python3 - <<'PY'
+from pathlib import Path
+from zipfile import ZipFile
+zip_path, = Path(".").glob("Iglesia-Eta*.zip")
+with ZipFile(zip_path) as z:
+    z.extractall(members=[n for n in z.namelist() if n.startswith(("public/","privado/","netlify/functions/","pruebas/")) or n in ("package.json","package-lock.json")])
+p = Path("privado/iglesia.html")
+s = p.read_text()
+key = '<button id="btn-more-custom"'
+link = '<a href="/panel" class="card row-between" style="padding:15px;color:var(--heading-color);font-weight:800;text-decoration:none">⚙️ Administrar iglesia <span>→</span></a>'
+if key not in s or "EMBEDDED_RAW.noticias" in s:
+    raise ValueError("Verifica el ZIP de anuncios manuales")
+p.write_text(s.replace(key,link+key,1))
+PY
+npm ci --no-audit --no-fund
+npm test
+'''
 [build.environment]
-  NODE_VERSION = "22"
+NODE_VERSION = "22"
 [functions]
-  node_bundler = "esbuild"
-  included_files = ["privado/*.html","privado/inicial.json"]
+node_bundler = "esbuild"
+included_files = ["privado/*.html","privado/inicial.json"]
